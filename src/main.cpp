@@ -26,9 +26,6 @@ void setup()
 
   pinMode(LED_BUILTIN, OUTPUT);
 
-  g_imu.begin(IMU_I2C_ADDRESS, PIN_IMU_SDA, PIN_IMU_SCL, I2C_SPEED);
-  g_logger.println("IMU initialized!");
-
   zt::wifi_init();
   g_logger.println("Connected to WiFi!");
 
@@ -36,6 +33,11 @@ void setup()
   g_logger.println("Connected to the server!");
 
   g_packet_sender.begin(server_ip);
+  g_logger.println("Packet sender initialized!");
+
+  g_imu.begin(IMU_I2C_ADDRESS, PIN_IMU_SDA, PIN_IMU_SCL, I2C_SPEED);
+  g_logger.println("IMU initialized!");
+
   g_logger.println("Init complete!");
 }
 
