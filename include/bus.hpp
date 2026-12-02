@@ -72,6 +72,25 @@ public:
 
     return t;
   }
+
+  void read(std::uint8_t reg, char* buf, std::uint8_t size)
+  {
+    std::uint8_t ret;
+
+    Wire.beginTransmission(m_addr);
+    Wire.write(reg);
+    ret = Wire.endTransmission(false);
+
+    ERROR_CHECK(ret == 0, "[Bus] Failed to write reg: %02X", reg);
+
+    ret = Wire.requestFrom(m_addr, size);
+
+    ERROR_CHECK(ret == size,
+      "[Bus] Failed to read with reg: %02X and size: %u, bytes_read: %u", reg, size, ret);
+
+    for(std::size_t i = 0; i != size; ++i)
+      buf[i] = static_cast<std::uint8_t>(Wire.read());
+  }
 };
 
 } //namespace zt
